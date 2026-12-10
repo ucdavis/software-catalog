@@ -5,6 +5,7 @@
     "node": ">=22.18.0"
   },
   "scripts": {
+    "update:dependencies": "npm update && npm update --prefix client && node scripts/update-nuget.mts",
     "db:up": "docker compose -p software-catalog_devcontainer -f .devcontainer/docker-compose.yml up -d --wait sql",
     "db:down": "docker compose -p software-catalog_devcontainer -f .devcontainer/docker-compose.yml stop sql",
     "db:logs": "docker compose -p software-catalog_devcontainer -f .devcontainer/docker-compose.yml logs -f sql",

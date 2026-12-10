@@ -3,8 +3,9 @@
 This repository follows Mailbroker's dependency automation policy. Dependabot
 opens weekly updates for npm (root and client), NuGet, and GitHub Actions.
 Each ecosystem has a seven-day release cooldown and at most one open version-update
-PR. Minor and patch updates are grouped; major upgrades have separate PRs for deliberate review. Separate security-update groups are not subject
-to the version-update cooldown or one-PR limit.
+PR. Each version-update group includes major, minor, and patch releases.
+Security fixes use separate groups and can open during the cooldown or while
+a version-update PR is open.
 
 ## Local checks and CI
 
@@ -52,9 +53,8 @@ Unknown files, source changes, additions, deletions, renames, or unverifiable
 metadata require manual review.
 
 Eligible updates receive a GitHub Actions approval for the verified head and are
-queued for native squash auto-merge with `--match-head-commit`. Major updates are
-eligible under the same verified-head approval policy; separate PRs keep their
-migration requirements reviewable. Tests cover rejection paths,
+queued for native squash auto-merge with `--match-head-commit`. The same approval
+criteria apply to groups containing major updates. Tests cover rejection paths,
 stale-head races, changed merge contents, missing checks, and GitHub API failures.
 
 The policy checks the active `main` rules before approving. It requires:
@@ -72,6 +72,12 @@ requirements before merging; policy approval alone does not authorize an
 immediate merge.
 
 ## Rollout
+
+For this public repository, the applicable GitHub Actions event policy must allow
+`pull_request_target` for `.github/workflows/dependabot-auto-merge.yml`.
+Scope the permission to that workflow. GitHub reports a startup failure before
+any jobs run when the default event policy blocks the trigger.
+See [GitHub's event policy guidance](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target).
 
 Policy changes must be committed, pushed, and merged to `main` through the normal
 review process. The security check can first run on the
