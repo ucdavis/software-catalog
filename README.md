@@ -84,7 +84,12 @@ Prerequisites:
 
 On macOS with Homebrew, `brew install just node@22 dotnet@10` installs the local
 recipe tools. With Homebrew's `shellenv` active, `just` selects those versioned
-toolchains for this repository.
+toolchains for this repository. To run `npm` and `dotnet` directly, select the
+same tools in your shell before continuing.
+
+```bash
+export PATH="$HOMEBREW_PREFIX/opt/node@22/bin:$HOMEBREW_PREFIX/opt/dotnet@10/bin:$PATH"
+```
 
 Restore dependencies and start the database:
 
