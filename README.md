@@ -78,9 +78,18 @@ Leave `Smtp__Host` empty until you configure email. External telemetry is option
 
 Prerequisites:
 
-- A .NET 10 SDK selected by [global.json](global.json), with .NET and ASP.NET Core runtime 10.0.12 or later in the 10.0 line.
+- A .NET 10 SDK selected by [global.json](global.json), with .NET and ASP.NET Core runtime 10.0.16 or later in the 10.0 line.
 - Node.js 22.18+ and npm. With nvm, `nvm install` and `nvm use` select the Node 22 line from [.nvmrc](.nvmrc).
 - Docker with Compose for the local SQL Server container.
+
+On macOS with Homebrew, `brew install just node@22 dotnet@10` installs the local
+recipe tools. With Homebrew's `shellenv` active, `just` selects those versioned
+toolchains for this repository. To run `npm` and `dotnet` directly, select the
+same tools in your shell before continuing.
+
+```bash
+export PATH="$HOMEBREW_PREFIX/opt/node@22/bin:$HOMEBREW_PREFIX/opt/dotnet@10/bin:$PATH"
+```
 
 Restore dependencies and start the database:
 
@@ -276,8 +285,8 @@ Use the [Docker sandbox](#run-the-docker-sandbox) to exercise real HTTP middlewa
 
 ### Dependency automation and security
 
-Dependabot groups weekly minor/patch npm, NuGet, and GitHub Actions updates; major
-versions have separate PRs. Verified dependency-only updates can receive automated approval and
+Dependabot groups weekly major, minor, and patch updates by ecosystem for npm,
+NuGet, and GitHub Actions. Verified dependency-only updates can receive automated approval and
 squash auto-merge after the required validation, security, CodeRabbit, and Codacy
 checks pass. Code-owner approval is not required. The security workflow runs
 dependency audits, actionlint, Zizmor, and Gitleaks; CodeQL analyzes C# and
@@ -307,6 +316,12 @@ Review the generated workflow and deploy-script changes together with the settin
 
 ## Updating Dependencies
 
+Run `just update` (or `npm run update:dependencies`) from the repository root
+to refresh both npm trees within their declared ranges and update NuGet references
+within their current major versions. The command includes the SQL Server test
+project and aligns the local `dotnet-ef` tool with EF Core Design.
+Review the dependency changes and run `just ci` to build, test, and audit them.
+
 Dependabot groups npm, NuGet, and GitHub Actions updates weekly. Verified updates
 can be approved automatically and queued for merging after the required checks
 and reviews. CodeRabbit reviews PRs, including drafts and dependency updates.
@@ -324,6 +339,10 @@ npm --prefix client outdated
 
 Use `npm update` and `npm --prefix client update` for updates within the declared ranges. For a deliberate version change, use `npm install <package>@<version>` in the owning directory (or `npm --prefix client install <package>@<version>`). Review changes to each manifest and lockfile together, then run the [checks above](#testing).
 
+The client resolves Vitest's Vite dependency against its declared Vite range.
+This keeps Node 22's bundled npm 10 from crashing while resolving optional peers
+during updates. See the [upstream Vite report](https://github.com/vitejs/vite/issues/23121).
+
 ### Server
 
 Use the .NET 10 SDK to inspect outdated NuGet packages:
@@ -334,7 +353,11 @@ dotnet package list --project app.sln --outdated
 
 Update package references in the owning `.csproj`, restore, and rerun the checks. Keep EF Core packages and the local `dotnet-ef` tool aligned; its version is recorded in [.config/dotnet-tools.json](.config/dotnet-tools.json). Use `dotnet tool update dotnet-ef --local --version <matching-version>` when changing that pin.
 
-The SDK command needs no additional package-update tool. When changing the SDK/runtime baseline, review `global.json`, project targets, Dockerfiles, and workflow setup together.
+When a security fix changes `System.Security.Cryptography.Xml`, review the
+server's `RuntimeFrameworkVersion` as well. A framework-dependent deployment
+can load the assembly from the shared runtime. When changing the SDK/runtime
+baseline, review `global.json`, project targets, Dockerfiles, and workflow setup
+together.
 
 ## Project Structure
 
@@ -428,6 +451,6 @@ From the repository root, use `dotnet build app.sln` to build all .NET projects 
 
 Updated to [web-app-template `7510421`](https://github.com/ucdavis/web-app-template/commit/75104211c47df14a86ce6b1ab13e44955e487d60) (September 24, 2026). This update adopts .NET 10 and Node.js 22.18+ and removes the old JavaScript project (`client.esproj`). The backend now builds and publishes the frontend directly. Generated `obj` files from upstream are excluded.
 
-Published applications require .NET and ASP.NET Core 10.0.12 or later within the .NET 10 line. The server sets a [minimum runtime version](https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#runtimeframeworkversion) to preserve the template's XML security patch baseline when the SDK uses the shared-framework assembly instead of copying the NuGet assembly. Keep deployment hosts on current .NET 10 patches.
+Published applications require .NET and ASP.NET Core 10.0.16 or later within the .NET 10 line. The server sets a [minimum runtime version](https://learn.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#runtimeframeworkversion) to preserve the template's XML security patch baseline when the SDK uses the shared-framework assembly instead of copying the NuGet assembly. Keep deployment hosts on current .NET 10 patches.
 
 Existing development setups must configure their own Entra client ID or explicitly enable development-only local sign-in in `server/.env`; see [Auth Configuration](#auth-configuration). SMTP, telemetry, and cloud deployment settings remain optional and require app-specific configuration.

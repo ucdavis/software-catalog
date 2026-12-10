@@ -9,23 +9,23 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as authenticatedRouteRouteImport } from './routes/(authenticated)/route'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as authenticatedIndexRouteImport } from './routes/(authenticated)/index'
-import { Route as authenticatedTableExportRouteImport } from './routes/(authenticated)/table-export'
-import { Route as authenticatedStylesRouteImport } from './routes/(authenticated)/styles'
-import { Route as authenticatedNotificationRouteImport } from './routes/(authenticated)/notification'
-import { Route as authenticatedMeRouteImport } from './routes/(authenticated)/me'
-import { Route as authenticatedFormRouteImport } from './routes/(authenticated)/form'
 import { Route as authenticatedFetchRouteImport } from './routes/(authenticated)/fetch'
+import { Route as authenticatedFormRouteImport } from './routes/(authenticated)/form'
+import { Route as authenticatedMeRouteImport } from './routes/(authenticated)/me'
+import { Route as authenticatedNotificationRouteImport } from './routes/(authenticated)/notification'
+import { Route as authenticatedStylesRouteImport } from './routes/(authenticated)/styles'
+import { Route as authenticatedTableExportRouteImport } from './routes/(authenticated)/table-export'
 
+const authenticatedRouteRoute = authenticatedRouteRouteImport.update({
+  id: '/(authenticated)',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const authenticatedRouteRoute = authenticatedRouteRouteImport.update({
-  id: '/(authenticated)',
   getParentRoute: () => rootRouteImport,
 } as any)
 const authenticatedIndexRoute = authenticatedIndexRouteImport.update({
@@ -33,15 +33,19 @@ const authenticatedIndexRoute = authenticatedIndexRouteImport.update({
   path: '/',
   getParentRoute: () => authenticatedRouteRoute,
 } as any)
-const authenticatedTableExportRoute =
-  authenticatedTableExportRouteImport.update({
-    id: '/table-export',
-    path: '/table-export',
-    getParentRoute: () => authenticatedRouteRoute,
-  } as any)
-const authenticatedStylesRoute = authenticatedStylesRouteImport.update({
-  id: '/styles',
-  path: '/styles',
+const authenticatedFetchRoute = authenticatedFetchRouteImport.update({
+  id: '/fetch',
+  path: '/fetch',
+  getParentRoute: () => authenticatedRouteRoute,
+} as any)
+const authenticatedFormRoute = authenticatedFormRouteImport.update({
+  id: '/form',
+  path: '/form',
+  getParentRoute: () => authenticatedRouteRoute,
+} as any)
+const authenticatedMeRoute = authenticatedMeRouteImport.update({
+  id: '/me',
+  path: '/me',
   getParentRoute: () => authenticatedRouteRoute,
 } as any)
 const authenticatedNotificationRoute =
@@ -50,23 +54,20 @@ const authenticatedNotificationRoute =
     path: '/notification',
     getParentRoute: () => authenticatedRouteRoute,
   } as any)
-const authenticatedMeRoute = authenticatedMeRouteImport.update({
-  id: '/me',
-  path: '/me',
+const authenticatedStylesRoute = authenticatedStylesRouteImport.update({
+  id: '/styles',
+  path: '/styles',
   getParentRoute: () => authenticatedRouteRoute,
 } as any)
-const authenticatedFormRoute = authenticatedFormRouteImport.update({
-  id: '/form',
-  path: '/form',
-  getParentRoute: () => authenticatedRouteRoute,
-} as any)
-const authenticatedFetchRoute = authenticatedFetchRouteImport.update({
-  id: '/fetch',
-  path: '/fetch',
-  getParentRoute: () => authenticatedRouteRoute,
-} as any)
+const authenticatedTableExportRoute =
+  authenticatedTableExportRouteImport.update({
+    id: '/table-export',
+    path: '/table-export',
+    getParentRoute: () => authenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
+  '/': typeof authenticatedIndexRoute
   '/about': typeof AboutRoute
   '/fetch': typeof authenticatedFetchRoute
   '/form': typeof authenticatedFormRoute
@@ -74,7 +75,6 @@ export interface FileRoutesByFullPath {
   '/notification': typeof authenticatedNotificationRoute
   '/styles': typeof authenticatedStylesRoute
   '/table-export': typeof authenticatedTableExportRoute
-  '/': typeof authenticatedIndexRoute
 }
 export interface FileRoutesByTo {
   '/about': typeof AboutRoute
@@ -101,6 +101,7 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
+    | '/'
     | '/about'
     | '/fetch'
     | '/form'
@@ -108,7 +109,6 @@ export interface FileRouteTypes {
     | '/notification'
     | '/styles'
     | '/table-export'
-    | '/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/about'
@@ -139,18 +139,18 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/(authenticated)': {
+      id: '/(authenticated)'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof authenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(authenticated)': {
-      id: '/(authenticated)'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof authenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(authenticated)/': {
@@ -160,32 +160,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authenticatedIndexRouteImport
       parentRoute: typeof authenticatedRouteRoute
     }
-    '/(authenticated)/table-export': {
-      id: '/(authenticated)/table-export'
-      path: '/table-export'
-      fullPath: '/table-export'
-      preLoaderRoute: typeof authenticatedTableExportRouteImport
-      parentRoute: typeof authenticatedRouteRoute
-    }
-    '/(authenticated)/styles': {
-      id: '/(authenticated)/styles'
-      path: '/styles'
-      fullPath: '/styles'
-      preLoaderRoute: typeof authenticatedStylesRouteImport
-      parentRoute: typeof authenticatedRouteRoute
-    }
-    '/(authenticated)/notification': {
-      id: '/(authenticated)/notification'
-      path: '/notification'
-      fullPath: '/notification'
-      preLoaderRoute: typeof authenticatedNotificationRouteImport
-      parentRoute: typeof authenticatedRouteRoute
-    }
-    '/(authenticated)/me': {
-      id: '/(authenticated)/me'
-      path: '/me'
-      fullPath: '/me'
-      preLoaderRoute: typeof authenticatedMeRouteImport
+    '/(authenticated)/fetch': {
+      id: '/(authenticated)/fetch'
+      path: '/fetch'
+      fullPath: '/fetch'
+      preLoaderRoute: typeof authenticatedFetchRouteImport
       parentRoute: typeof authenticatedRouteRoute
     }
     '/(authenticated)/form': {
@@ -195,11 +174,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authenticatedFormRouteImport
       parentRoute: typeof authenticatedRouteRoute
     }
-    '/(authenticated)/fetch': {
-      id: '/(authenticated)/fetch'
-      path: '/fetch'
-      fullPath: '/fetch'
-      preLoaderRoute: typeof authenticatedFetchRouteImport
+    '/(authenticated)/me': {
+      id: '/(authenticated)/me'
+      path: '/me'
+      fullPath: '/me'
+      preLoaderRoute: typeof authenticatedMeRouteImport
+      parentRoute: typeof authenticatedRouteRoute
+    }
+    '/(authenticated)/notification': {
+      id: '/(authenticated)/notification'
+      path: '/notification'
+      fullPath: '/notification'
+      preLoaderRoute: typeof authenticatedNotificationRouteImport
+      parentRoute: typeof authenticatedRouteRoute
+    }
+    '/(authenticated)/styles': {
+      id: '/(authenticated)/styles'
+      path: '/styles'
+      fullPath: '/styles'
+      preLoaderRoute: typeof authenticatedStylesRouteImport
+      parentRoute: typeof authenticatedRouteRoute
+    }
+    '/(authenticated)/table-export': {
+      id: '/(authenticated)/table-export'
+      path: '/table-export'
+      fullPath: '/table-export'
+      preLoaderRoute: typeof authenticatedTableExportRouteImport
       parentRoute: typeof authenticatedRouteRoute
     }
   }

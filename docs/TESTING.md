@@ -1,14 +1,22 @@
 # Development and validation
 
 Use Node from `.nvmrc` and the .NET 10 SDK selected by `global.json`. The server
-requires the ASP.NET Core 10.0.12 runtime or newer. From the repository root:
+requires the ASP.NET Core 10.0.16 runtime or newer. From the repository root:
 
 ```sh
 npm run restore
 npm run check
 ```
 
-`package.json` owns the commands; `just` is an optional shortcut layer.
+`package.json` owns the commands. The optional `just` recipes use the same
+scripts on development machines and in CI.
+
+| Recipe | Purpose |
+| --- | --- |
+| `just update` | Refresh root and client npm dependencies, NuGet packages, and the local EF tool. |
+| `just security` | Audit both npm trees and all NuGet projects, check workflows, and scan current source for secrets. |
+| `just ci` | Run clean builds with analyzers, fast tests, and the security checks. |
+
 `check` runs ESLint, script/browser-test type checking, deployment configuration
 validation, frontend and backend builds, and the fast test suites. It uses
 incremental builds. `check:clean` forces a complete backend compilation so all
