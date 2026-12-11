@@ -7,7 +7,7 @@ export const testServer = setupServer();
 // Global setup for MSW server
 // This will be automatically called when imported in test files
 beforeAll(() => {
-  testServer.listen({ onUnhandledRequest: 'error' });
+  testServer.listen({ onUnhandledFrame: 'error' });
 });
 
 afterEach(() => {

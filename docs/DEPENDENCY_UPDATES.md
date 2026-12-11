@@ -7,6 +7,13 @@ PR. Each version-update group includes major, minor, and patch releases.
 Security fixes use separate groups and can open during the cooldown or while
 a version-update PR is open.
 
+Two npm major upgrades require a coordinated lint migration. The client's
+`@nkzw/eslint-config` loads `eslint-plugin-react`, which supports ESLint 9,
+and `typescript-eslint`, which requires TypeScript below 6.1. Dependabot
+continues proposing minor and patch releases on ESLint 9, client TypeScript 6,
+and root TypeScript 7. Remove the corresponding major-version exception in
+`.github/dependabot.yml` when the preset and plugins support the new major.
+
 ## Local checks and CI
 
 Install Node.js and .NET as described in the README. The security commands also
@@ -109,6 +116,13 @@ docstring percentage gate. Path guidance points to the repository's architecture
 and policy documents instead of duplicating application contracts. ESLint,
 actionlint, ShellCheck, Gitleaks, and GitHub check integration are enabled.
 Semgrep is deferred until repository-owned rules and fixtures exist.
+
+CodeRabbit uses [a dedicated ESLint config](../client/eslint.coderabbit.config.js)
+for client code. Its sandbox supports the TypeScript, React Hooks, and TanStack
+plugins. The required `Validate` job runs both the full `@nkzw/eslint-config`
+preset and `npm run lint:coderabbit --prefix client` so changes to either
+configuration are checked locally and in CI. The full preset also loads plugins
+outside the [hosted allowlist](https://docs.coderabbit.ai/tools/eslint#security-policy-and-restrictions).
 
 Treat the commit status, latest review decision, and unresolved threads as three
 separate signals. A completed review is not necessarily an approval. Check every
