@@ -1,25 +1,50 @@
 import type { ReactNode } from 'react';
 import {
-  ColumnDef,
-  flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  InitialTableState,
-  type Table,
-  useReactTable,
+  type ColumnDef,
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  createFilteredRowModel,
+  createPaginatedRowModel,
+  createSortedRowModel,
+  filterFns,
+  FlexRender,
+  globalFilteringFeature,
+  type ReactTable,
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  type TableOptions,
+  useTable,
 } from '@tanstack/react-table';
 
+const features = tableFeatures({
+  columnFilteringFeature,
+  columnVisibilityFeature,
+  filteredRowModel: createFilteredRowModel(),
+  filterFns,
+  globalFilteringFeature,
+  paginatedRowModel: createPaginatedRowModel(),
+  rowPaginationFeature,
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns,
+});
+
+export type DataTableColumn<TData extends object> = ColumnDef<
+  typeof features,
+  TData
+>;
+
 type TableActionsRenderer<TData extends object> =
-  ReactNode | ((table: Table<TData>) => ReactNode);
+  ReactNode | ((table: ReactTable<typeof features, TData>) => ReactNode);
 
 interface DataTableProps<TData extends object> {
-  columns: ColumnDef<TData>[];
+  columns: DataTableColumn<TData>[];
   data: TData[];
   filterPlaceholder?: string;
   globalFilter?: 'left' | 'right' | 'none'; // Controls the position of the search box
-  initialState?: InitialTableState; // Optional initial state for the table, use for stuff like setting page size or sorting
+  initialState?: TableOptions<typeof features, TData>['initialState'];
   tableActions?: TableActionsRenderer<TData>;
 }
 
@@ -31,22 +56,11 @@ export const DataTable = <TData extends object>({
   initialState,
   tableActions,
 }: DataTableProps<TData>) => {
-  'use no memo';
-
-  // TanStack Table is incompatible with React Compiler. Keep the opt-out scoped
-  // to this component if the compiler is enabled in the future.
-  // https://tanstack.com/table/latest/docs/installation#react-table
-  // eslint-disable-next-line react-hooks/incompatible-library
-  const table = useReactTable({
+  const table = useTable({
     columns,
     data,
-    getCoreRowModel: getCoreRowModel(), // basic rendering
-    getFilteredRowModel: getFilteredRowModel(), // enable filtering feature
-    getPaginationRowModel: getPaginationRowModel(), // enable pagination calculations
-    getSortedRowModel: getSortedRowModel(), // enable sorting feature
-    initialState: {
-      ...initialState,
-    },
+    features,
+    initialState,
   });
 
   const filterControl =
@@ -75,9 +89,9 @@ export const DataTable = <TData extends object>({
           onChange={(e) => table.setGlobalFilter(e.target.value)}
           placeholder={filterPlaceholder}
           type="text"
-          value={table.getState().globalFilter ?? ''}
+          value={table.state.globalFilter ?? ''}
         />
-        {table.getState().globalFilter && (
+        {table.state.globalFilter && (
           <button
             aria-label="Clear table search"
             className="btn btn-ghost btn-sm btn-circle"
@@ -142,10 +156,7 @@ export const DataTable = <TData extends object>({
                         onClick={header.column.getToggleSortingHandler()}
                         type="button"
                       >
-                        {flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
+                        <FlexRender header={header} />
                         <span aria-hidden="true">
                           {header.column.getIsSorted() === 'asc'
                             ? '▲'
@@ -155,10 +166,7 @@ export const DataTable = <TData extends object>({
                         </span>
                       </button>
                     ) : (
-                      flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )
+                      <FlexRender header={header} />
                     )}
                   </th>
                 ))}
@@ -170,7 +178,7 @@ export const DataTable = <TData extends object>({
               <tr key={row.id}>
                 {row.getVisibleCells().map((cell) => (
                   <td key={cell.id}>
-                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                    <FlexRender cell={cell} />
                   </td>
                 ))}
               </tr>

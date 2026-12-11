@@ -42,8 +42,8 @@ Use the [Docker sandbox quick start](README.md#run-the-docker-sandbox) to invest
 
 ### Build Tools & Development
 
-- **Vite** (`^7.1.5`) - Primary build tool and dev server on port `5173`
-- **TypeScript** (`^5.9.2`) - Primary language for all React components
+- **Vite** (`^8.4.1`) - Primary build tool and dev server on port `5173`
+- **TypeScript** (`^6.0.3` in the client) - Primary language for all React components
 - **Node.js** - See [development setup](README.md#set-up-for-development) for runtime requirements and setup.
 
 ### React & Routing
@@ -66,7 +66,7 @@ Use the [Docker sandbox quick start](README.md#run-the-docker-sandbox) to invest
 ### Forms & Tables
 
 - **TanStack React Form** (`^1.23.5`) - Form state management
-- **TanStack React Table** (`^8.21.3`) - Table/data grid functionality
+- **TanStack React Table** (`^9.3.1`) - Table/data grid functionality
 
 ### Styling & UI
 
@@ -82,10 +82,10 @@ Use the [Docker sandbox quick start](README.md#run-the-docker-sandbox) to invest
 
 ### Code Quality & Linting
 
-- **ESLint** (`^9.35.0`) with custom config (`@nkzw/eslint-config`)
+- **ESLint** (`^9.39.5`) with custom config (`@nkzw/eslint-config`)
 - **Prettier** (`^3.6.2`) - Code formatting
 - **TanStack ESLint plugins** for Query and Router
-- **Vitest** (`^4.0.5`) - Testing framework
+- **Vitest** (`^5.1.2`) - Testing framework
 - **Testing Library** + **jsdom** - Component and route tests
 
 ### Path Aliases

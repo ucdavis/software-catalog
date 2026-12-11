@@ -1,18 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
-import { type ColumnDef } from '@tanstack/react-table';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { type CsvColumn } from '@/lib/csv.ts';
 import { HttpError } from '@/lib/api.ts';
 import { weatherQueryOptions, type Forecast } from '@/queries/weather.ts';
 import { useUser } from '@/shared/auth/UserContext.tsx';
-import { DataTable } from '@/shared/dataTable.tsx';
+import { DataTable, type DataTableColumn } from '@/shared/dataTable.tsx';
 import { ExportDataButton } from '@/shared/exportDataButton.tsx';
 
 export const Route = createFileRoute('/(authenticated)/table-export')({
   component: TableExportExample,
 });
 
-const columns: ColumnDef<Forecast>[] = [
+const columns: DataTableColumn<Forecast>[] = [
   {
     accessorKey: 'date',
     header: 'Date',
@@ -94,10 +93,10 @@ function TableExportExample() {
       columns={columns}
       data={weatherQuery.data}
       globalFilter="left"
-      initialState={{ pagination: { pageSize: 5 } }}
+      initialState={{ pagination: { pageIndex: 0, pageSize: 5 } }}
       tableActions={(table) => {
         const hasActiveFilter =
-          String(table.getState().globalFilter ?? '').trim() !== '';
+          String(table.state.globalFilter ?? '').trim() !== '';
         const filteredRows = table
           .getFilteredRowModel()
           .rows.map((row) => row.original);

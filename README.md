@@ -79,7 +79,7 @@ Leave `Smtp__Host` empty until you configure email. External telemetry is option
 Prerequisites:
 
 - A .NET 10 SDK selected by [global.json](global.json), with .NET and ASP.NET Core runtime 10.0.16 or later in the 10.0 line.
-- Node.js 22.18+ and npm. With nvm, `nvm install` and `nvm use` select the Node 22 line from [.nvmrc](.nvmrc).
+- Node.js 22.22.2 or later on the 22.x line and npm. With nvm, `nvm install` and `nvm use` select the Node 22 line from [.nvmrc](.nvmrc). Other supported Node versions are listed in [package.json](package.json).
 - Docker with Compose for the local SQL Server container.
 
 On macOS with Homebrew, `brew install just node@22 dotnet@10` installs the local
@@ -139,7 +139,7 @@ The application is a React single-page app with an ASP.NET Core host and a share
 
 | Component | Responsibility |
 | --- | --- |
-| `client/` | React 19 and TypeScript, built with Vite 7. TanStack Router provides file-based routes; Query handles server state; Form and Table support forms and data tables. Styling uses Tailwind CSS 4, DaisyUI 5, and UC Davis Gunrock. |
+| `client/` | React 19 and TypeScript, built with Vite 8. TanStack Router provides file-based routes, Query handles server state, and Form and Table support forms and data tables. Styling uses Tailwind CSS 4, DaisyUI 5, and UC Davis Gunrock. |
 | `server/` | ASP.NET Core 10 host for `/api` controllers, authentication, health checks, and published frontend assets. It owns application services and the optional notification examples, including their request DTOs and Razor templates. |
 | `server.core/` | Shared Razor class library containing domain models, the EF Core 10 SQL Server context, migrations and database initialization, plus reusable email composition types, Razor/MJML rendering, and MailKit SMTP delivery. |
 

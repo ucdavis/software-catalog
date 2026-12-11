@@ -3,15 +3,14 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { HttpError } from '../../lib/api.ts';
 import { weatherQueryOptions, type Forecast } from '@/queries/weather.ts';
 import { useUser } from '@/shared/auth/UserContext.tsx';
-import { DataTable } from '../../shared/dataTable.tsx';
-import { ColumnDef } from '@tanstack/react-table';
+import { DataTable, type DataTableColumn } from '../../shared/dataTable.tsx';
 
 // this route is at `/` and protected by the (authenticated) layout route
 export const Route = createFileRoute('/(authenticated)/fetch')({
   component: Dashboard,
 });
 
-const columns: ColumnDef<Forecast>[] = [
+const columns: DataTableColumn<Forecast>[] = [
   {
     accessorKey: 'date',
     cell: (info) => info.getValue(),
@@ -76,7 +75,7 @@ function Dashboard() {
     <DataTable
       columns={columns}
       data={weatherQuery.data}
-      initialState={{ pagination: { pageSize: 5 } }}
+      initialState={{ pagination: { pageIndex: 0, pageSize: 5 } }}
     />
   );
 
