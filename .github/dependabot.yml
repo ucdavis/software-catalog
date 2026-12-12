@@ -31,6 +31,23 @@ updates:
     cooldown:
       default-days: 7
     open-pull-requests-limit: 1
+    # Keep framework packages on .NET 10 until a maintainer migrates the app.
+    # Dependabot's NuGet parser accepts >= and the -0 includes previews.
+    ignore:
+      - dependency-name: dotnet-ef
+        versions: [">= 11.0.0-0"]
+      - dependency-name: Microsoft.EntityFrameworkCore*
+        versions: [">= 11.0.0-0"]
+      - dependency-name: Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore
+        versions: [">= 11.0.0-0"]
+      - dependency-name: Microsoft.AspNetCore.Mvc.Testing
+        versions: [">= 11.0.0-0"]
+      - dependency-name: Microsoft.AspNetCore.SpaProxy
+        versions: [">= 11.0.0-0"]
+      - dependency-name: Microsoft.AspNetCore.TestHost
+        versions: [">= 11.0.0-0"]
+      - dependency-name: System.Security.Cryptography.Xml
+        versions: [">= 11.0.0-0"]
     groups:
       nuget:
         applies-to: version-updates

@@ -14,6 +14,13 @@ continues proposing minor and patch releases on ESLint 9, client TypeScript 6,
 and root TypeScript 7. Remove the corresponding major-version exception in
 `.github/dependabot.yml` when the preset and plugins support the new major.
 
+Dependabot keeps the EF Core tools and providers, ASP.NET Core packages, and
+`System.Security.Cryptography.Xml` on the project's .NET 10 LTS line. The NuGet
+ignore ranges allow 10.x servicing updates and exclude 11.x and later, including
+previews. Update those ranges as part of a maintainer-led migration to the next
+chosen LTS release. Independently versioned packages such as MailKit and
+Microsoft.Identity.Web follow their own release cycles.
+
 ## Local checks and CI
 
 Install Node.js and .NET as described in the README. The security commands also
